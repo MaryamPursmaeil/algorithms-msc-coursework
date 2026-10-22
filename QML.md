@@ -180,4 +180,4 @@ $$ C(w, b) = \frac{1}{2m} \sum_{j=1}^{m} (f(x_j; w, b) - y_j)^2 \tag{13} $$
 شکل ۸ و ۹ تعداد انتشارات در پایگاه‌های IEEE Explore و Springer برای ۵ سال گذشته را نشان می‌دهند.
 
 
-SWAP-TesProjected Quantum Kernel.
+

@@ -304,7 +304,7 @@ Classical_quantum_hybrid_architecture_for_physics_informed_neural.pdf
 
 ماتریس گیت چرخش حول محور \(Y\) برابر است با:
 
-\[ R_Y(\phi)= \begin{bmatrix} \cos(\phi/2)&-\sin(\phi/2)\\ \sin(\phi/2)&\cos(\phi/2) \end{bmatrix} \]
+\ R_Y(\phi)= \begin{bmatrix} \cos(\phi/2)&-\sin(\phi/2)\\ \sin(\phi/2)&\cos(\phi/2) \end{bmatrix} \]
 
 اگر حالت اولیه \(|0\rangle\) باشد:
 

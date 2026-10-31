@@ -1144,7 +1144,7 @@ $$
 
 
 
-نسخهٔ Markdown:
+
 
 # جلسه هشتم — بخش سوم: Commutation و Anti-commutation
 

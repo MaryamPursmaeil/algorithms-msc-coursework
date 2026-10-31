@@ -1719,7 +1719,7 @@ $$
 - **مقدار انتظاری:** $\langle A\rangle=\operatorname{Tr}(A\rho)$
 
 
-==
+
 
 
 

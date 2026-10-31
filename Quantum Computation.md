@@ -1138,7 +1138,585 @@ $$
 
 ---
 
+---
+tags:
+  - quantum
+  - trace
+---
 
+# جلسه هشتم ـ بخش اول: Trace
+
+## شروع درس
+*Slides 2–4*
+
+## ۱. چرا اصلاً به Trace نیاز داریم؟
+
+فرض کن یک عملگر خطی داریم:
+
+$$
+A:\mathcal{H}\rightarrow\mathcal{H}
+$$
+
+که روی یک فضای هیلبرت عمل می‌کند.
+
+در محاسبات کوانتومی، ما دائماً با عملگرها سروکار داریم:
+
+- عملگرهای اندازه‌گیری
+- عملگرهای تحول حالت
+- ماتریس‌های چگالی
+- مشاهده‌پذیرهایی مانند انرژی و اسپین
+
+سؤال این است:
+
+آیا می‌توانیم از یک ماتریس یا عملگر، یک عدد اسکالر استخراج کنیم که ویژگی‌های مهمی از آن را در اختیارمان قرار دهد؟
+
+یکی از مهم‌ترین پاسخ‌ها، Trace است.
+
+Trace تابعی است که از یک ماتریس مربعی، مجموع درایه‌های قطر اصلی آن را به دست می‌آورد.
+
+## ۲. تعریف ریاضی Trace
+
+فرض کن ماتریس مربعی زیر را داریم:
+
+$$
+A=
+\begin{bmatrix}
+a_{11}&a_{12}&a_{13}\\
+a_{21}&a_{22}&a_{23}\\
+a_{31}&a_{32}&a_{33}
+\end{bmatrix}
+$$
+
+تعریف Trace برابر است با:
+
+$$
+\boxed{\operatorname{Tr}(A)=
+\sum_{i=1}^{n}a_{ii}}
+$$
+
+بنابراین:
+
+$$
+\operatorname{Tr}(A)=
+a_{11}+a_{22}+a_{33}
+$$
+
+برای مثال:
+
+$$
+A=
+\begin{bmatrix}
+2&3&1\\
+4&5&6\\
+7&8&9
+\end{bmatrix}
+$$
+
+داریم:
+
+$$
+\operatorname{Tr}(A)=2+5+9=16
+$$
+
+نکته: Trace فقط برای ماتریس‌های مربعی تعریف می‌شود، زیرا باید تعداد سطرها و ستون‌ها برابر باشد تا قطر اصلی ماتریس به شکل موردنظر تعریف شود.
+
+اما این تعریف ساده، مهم‌ترین ویژگی Trace نیست. اهمیت اصلی آن در خواصی است که در ادامه بررسی می‌کنیم.
+
+## ۳. خواص اساسی Trace
+
+استاد در اسلاید دوم چهار خاصیت مهم را مطرح کرده است. بیاییم هرکدام را با دقت بررسی کنیم.
+
+### خاصیت اول: Linearity
+
+Trace یک تابع خطی است.
+
+برای دو ماتریس مربعی هم‌اندازه $A$ و $B$:
+
+$$
+\boxed{\operatorname{Tr}(A+B)=
+\operatorname{Tr}(A)+\operatorname{Tr}(B)}
+$$
+
+همچنین برای یک اسکالر مختلط $z$:
+
+$$
+\boxed{\operatorname{Tr}(zA)=
+z\operatorname{Tr}(A)}
+$$
+
+چرا؟
+
+چون Trace صرفاً مجموع درایه‌های قطر اصلی است.
+
+مثلاً:
+
+$$
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix},
+\quad
+B=
+\begin{bmatrix}
+5&6\\
+7&8
+\end{bmatrix}
+$$
+
+پس:
+
+$$
+\operatorname{Tr}(A+B)
+=6+12=18
+$$
+
+از طرف دیگر:
+
+$$
+\operatorname{Tr}(A)+\operatorname{Tr}(B)
+=5+13=18
+$$
+
+پس خاصیت خطی برقرار است.
+
+### خاصیت دوم: Cyclic Property
+
+بسیار مهم در محاسبات کوانتومی. استاد نوشته است:
+
+$$
+\boxed{\operatorname{Tr}(AB)=
+\operatorname{Tr}(BA)}
+$$
+
+این رابطه یکی از پرکاربردترین روابط در محاسبات کوانتومی است.
+
+برای فهم آن، ابتدا یک اثبات کوتاه انجام بدهیم.
+
+فرض کن:
+
+$$
+A\in\mathbb{C}^{m\times n}
+$$
+
+و:
+
+$$
+B\in\mathbb{C}^{n\times m}
+$$
+
+در این صورت:
+
+$$
+\operatorname{Tr}(AB)
+=
+\sum_{i=1}^{m}(AB)_{ii}
+$$
+
+با توجه به تعریف ضرب ماتریسی:
+
+$$
+=
+\sum_{i=1}^{m}
+\sum_{j=1}^{n}A_{ij}B_{ji}
+$$
+
+ترتیب جمع‌ها را عوض می‌کنیم:
+
+$$
+=
+\sum_{j=1}^{n}
+\sum_{i=1}^{m}B_{ji}A_{ij}
+$$
+
+که دقیقاً برابر است با:
+
+$$
+\operatorname{Tr}(BA)
+$$
+
+پس:
+
+$$
+\boxed{\operatorname{Tr}(AB)=
+\operatorname{Tr}(BA)}
+$$
+
+> [!note] یک نکته بسیار مهم
+> این خاصیت به این معنی نیست که:
+>
+> $$
+> AB=BA
+> $$
+>
+> بلکه فقط می‌گوید Trace این دو حاصل‌ضرب برابر است.
+
+یعنی ممکن است دو ماتریس با هم جابجا نشوند، اما Trace حاصل‌ضرب آن‌ها برابر باشد.
+
+همچنین خاصیت چرخه‌ای برای چند ماتریس به شکل زیر تعمیم پیدا می‌کند:
+
+$$
+\operatorname{Tr}(ABC)
+=
+\operatorname{Tr}(BCA)
+=
+\operatorname{Tr}(CAB)
+$$
+
+اما عموماً نمی‌توانیم ترتیب دلخواه ماتریس‌ها را تغییر دهیم.
+
+مثلاً:
+
+$$
+\operatorname{Tr}(ABC)
+\neq
+\operatorname{Tr}(ACB)
+$$
+
+این تمایز در اثبات روابط مربوط به اندازه‌گیری و ماتریس چگالی بسیار مهم خواهد بود.
+
+### خاصیت سوم: Invariance under Unitary Transformation
+
+استاد در اسلاید نوشته است:
+
+$$
+\operatorname{Tr}(UAU^\dagger)
+=
+\operatorname{Tr}(A)
+$$
+
+به شرط اینکه $U$ یکانی باشد.
+
+چرا؟
+
+از تعریف ماتریس یکانی داریم:
+
+$$
+U^\dagger U=UU^\dagger=I
+$$
+
+با استفاده از خاصیت چرخه‌ای:
+
+$$
+\operatorname{Tr}(UAU^\dagger)
+=
+\operatorname{Tr}(AU^\dagger U)
+$$
+
+بنابراین:
+
+$$
+=
+\operatorname{Tr}(AI)
+$$
+
+و در نهایت:
+
+$$
+\boxed{\operatorname{Tr}(UAU^\dagger)
+=\operatorname{Tr}(A)}
+$$
+
+این نتیجه یک تفسیر بسیار مهم دارد:
+
+اگر نمایش یک عملگر را با تغییر یک پایه یکانی عوض کنیم، مقدار Trace تغییر نمی‌کند.
+
+به بیان دیگر، Trace مستقل از انتخاب پایه است.
+
+این همان چیزی است که باعث می‌شود بتوانیم Trace را به‌عنوان یک ویژگی ذاتی عملگر در نظر بگیریم، نه ویژگی وابسته به یک نمایش ماتریسی خاص.
+
+### خاصیت چهارم: Trace مستقل از پایه است
+
+این ویژگی در اسلاید استاد نتیجه گرفته شده است.
+
+فرض کن یک عملگر $A$ را در دو پایه متعامد یکه متفاوت نمایش دهیم.
+
+اگر ماتریس تبدیل پایه $U$ باشد، نمایش جدید عملگر به شکل زیر خواهد بود:
+
+$$
+A'=U^\dagger AU
+$$
+
+بنابراین:
+
+$$
+\operatorname{Tr}(A')
+=
+\operatorname{Tr}(U^\dagger AU)
+$$
+
+با استفاده از خاصیت چرخه‌ای:
+
+$$
+=\operatorname{Tr}(AUU^\dagger)
+$$
+
+$$
+=\operatorname{Tr}(A)
+$$
+
+پس Trace به انتخاب پایه وابسته نیست.
+
+این نتیجه در مکانیک کوانتومی اهمیت زیادی دارد؛ زیرا حالت‌ها و عملگرها را می‌توان در پایه‌های متفاوت نمایش داد، اما کمیت‌های فیزیکی نباید با تغییر صرفاً قراردادی پایه عوض شوند.
+
+## ۴. یک رابطه بسیار مهم: Trace و میانگین کوانتومی
+
+حالا به اسلاید سوم استاد می‌رسیم. این قسمت را باید واقعاً خوب یاد بگیری، چون در ادامه مباحث Quantum Computing بارها با آن برخورد خواهی کرد.
+
+فرض کن:
+
+- $\vert\psi\rangle$ یک بردار حالت نرمال‌شده باشد.
+- $A$ یک عملگر خطی دلخواه باشد.
+
+استاد می‌خواهد نشان دهد:
+
+$$
+\boxed{
+\operatorname{Tr}
+(A\vert\psi\rangle\langle\psi\vert)
+=
+\langle\psi\vert A\vert\psi\rangle
+}
+$$
+
+بیاییم این رابطه را از پایه اثبات کنیم.
+
+### مرحله اول: ساخت یک پایه متعامد یکه
+
+فرض کن فضای هیلبرت ما $n$ بعدی باشد.
+
+بردار $\vert\psi\rangle$ را می‌توان با استفاده از فرآیند Gram–Schmidt به یک پایه متعامد یکه کامل گسترش داد:
+
+$$
+\{\vert e_1\rangle,\vert e_2\rangle,\ldots,
+\vert e_n\rangle\}
+$$
+
+به‌طوری‌که یکی از بردارهای این پایه همان $\vert\psi\rangle$ باشد.
+
+این پایه خاصیت کامل بودن دارد:
+
+$$
+\boxed{
+\sum_{i=1}^{n}\vert e_i\rangle
+\langle e_i\vert=I
+}
+$$
+
+به این رابطه Completeness Relation می‌گویند.
+
+### مرحله دوم: استفاده از تعریف Trace
+
+Trace یک عملگر را در یک پایه متعامد یکه می‌توان به صورت زیر نوشت:
+
+$$
+\operatorname{Tr}(X)
+=
+\sum_i\langle e_i\vert X\vert e_i\rangle
+$$
+
+اکنون قرار می‌دهیم:
+
+$$
+X=A\vert\psi\rangle\langle\psi\vert
+$$
+
+پس:
+
+$$
+\operatorname{Tr}
+(A\vert\psi\rangle\langle\psi\vert)
+=
+\sum_i
+\langle e_i\vert
+A\vert\psi\rangle
+\langle\psi\vert e_i\rangle
+$$
+
+چون $\langle\psi\vert e_i\rangle$ یک اسکالر است، می‌توانیم آن را جابه‌جا کنیم:
+
+$$
+=
+\sum_i
+\langle\psi\vert e_i\rangle
+\langle e_i\vert A\vert\psi\rangle
+$$
+
+حالا از رابطه کامل بودن استفاده می‌کنیم:
+
+$$
+=
+\langle\psi\vert
+\left(
+\sum_i\vert e_i\rangle\langle e_i\vert
+\right)
+A\vert\psi\rangle
+$$
+
+و چون مجموع داخل پرانتز برابر $I$ است:
+
+$$
+=
+\langle\psi\vert IA\vert\psi\rangle
+$$
+
+بنابراین:
+
+$$
+\boxed{
+\operatorname{Tr}
+(A\vert\psi\rangle\langle\psi\vert)
+=
+\langle\psi\vert A\vert\psi\rangle
+}
+$$
+
+این رابطه چه معنایی دارد؟
+
+سمت راست، مقدار میانگین یا امید ریاضی مشاهده‌پذیر $A$ در حالت $\vert\psi\rangle$ است.
+
+سمت چپ، همان مقدار را با استفاده از Trace محاسبه می‌کند.
+
+بنابراین Trace راهی برای تبدیل محاسبات مربوط به حالت‌ها و عملگرها به یک چارچوب واحد است.
+
+## ۵. ارتباط Trace با فیزیک کوانتومی
+
+در اسلاید چهارم، استاد به دو کاربرد اصلی اشاره می‌کند.
+
+### کاربرد اول: محاسبه احتمال اندازه‌گیری
+
+در مکانیک کوانتومی، اگر حالت سیستم $\vert\psi\rangle$ باشد و $P_m$ پروژکتور مربوط به یک نتیجه اندازه‌گیری باشد، احتمال مشاهده آن نتیجه برابر است با:
+
+$$
+p(m)=\langle\psi\vert P_m\vert\psi\rangle
+$$
+
+با استفاده از رابطه‌ای که اثبات کردیم:
+
+$$
+\boxed{
+p(m)=\operatorname{Tr}
+(P_m\vert\psi\rangle\langle\psi\vert)
+}
+$$
+
+### کاربرد دوم: محاسبه مقدار انتظاری Observable
+
+فرض کن $A$ یک مشاهده‌پذیر هرمیتی باشد.
+
+مقدار انتظاری آن در حالت $\vert\psi\rangle$:
+
+$$
+\langle A\rangle_\psi
+=
+\langle\psi\vert A\vert\psi\rangle
+$$
+
+و در نتیجه:
+
+$$
+\boxed{
+\langle A\rangle_\psi
+=
+\operatorname{Tr}(A\rho)
+}
+$$
+
+که در آن:
+
+$$
+\rho=\vert\psi\rangle\langle\psi\vert
+$$
+
+ماتریس چگالی حالت خالص است.
+
+این رابطه بعدها برای حالت‌های مختلط نیز به شکل زیر تعمیم پیدا می‌کند:
+
+$$
+\boxed{\langle A\rangle=\operatorname{Tr}(A\rho)}
+$$
+
+این یکی از مهم‌ترین فرمول‌های ریاضی در محاسبات کوانتومی است.
+
+## ۶. مثال کامل: محاسبه مقدار انتظاری با Trace
+
+فرض کن کیوبیت در حالت زیر باشد:
+
+$$
+\vert\psi\rangle=
+\frac{1}{\sqrt{2}}
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}
+$$
+
+و مشاهده‌پذیر ما ماتریس Pauli-Z باشد:
+
+$$
+Z=
+\begin{bmatrix}
+1&0\\
+0&-1
+\end{bmatrix}
+$$
+
+ابتدا ماتریس چگالی را محاسبه می‌کنیم:
+
+$$
+\rho=\vert\psi\rangle\langle\psi\vert
+$$
+
+$$
+\rho=
+\frac{1}{2}
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix}
+$$
+
+اکنون:
+
+$$
+\langle Z\rangle
+=
+\operatorname{Tr}(Z\rho)
+$$
+
+ابتدا ضرب ماتریسی:
+
+$$
+Z\rho=
+\frac{1}{2}
+\begin{bmatrix}
+1&1\\
+-1&-1
+\end{bmatrix}
+$$
+
+پس:
+
+$$
+\langle Z\rangle
+=
+\frac12-\frac12
+$$
+
+$$
+\boxed{\langle Z\rangle=0}
+$$
+
+از نظر فیزیکی هم این نتیجه منطقی است: حالت $\vert+\rangle$ در پایه محاسباتی، احتمال یکسانی برای اندازه‌گیری صفر و یک دارد؛ بنابراین میانگین اندازه‌گیری Pauli-Z صفر می‌شود.
+
+## ۷. جمع‌بندی بخش Trace
+
+- **تعریف Trace:** $\operatorname{Tr}(A)=\sum_i A_{ii}$
+- **خطی بودن:** $\operatorname{Tr}(A+B)=\operatorname{Tr}(A)+\operatorname{Tr}(B)$
+- **خاصیت چرخه‌ای:** $\operatorname{Tr}(AB)=\operatorname{Tr}(BA)$
+- **ناوردایی یکانی:** $\operatorname{Tr}(UAU^\dagger)=\operatorname{Tr}(A)$
+- **رابطه حالت خالص:** $\operatorname{Tr}(A\vert\psi\rangle\langle\psi\vert)=\langle\psi\vert A\vert\psi\rangle$
+- **مقدار انتظاری:** $\langle A\rangle=\operatorname{Tr}(A\rho)$
 
 
 

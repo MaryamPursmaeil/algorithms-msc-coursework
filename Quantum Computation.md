@@ -1720,7 +1720,759 @@ $$
 
 
 ---
+---
+tags:
+  - quantum
+  - tensor-product
+---
 
+# جلسه هشتم ـ بخش دوم: Tensor Product
+
+## شروع مبحث دوم
+*Slides 5–8*
+
+این مبحث یکی از بنیادی‌ترین قسمت‌های جبر خطی در محاسبات کوانتومی است. اگر ضرب تانسوری را عمیق یاد بگیری، بخش بزرگی از ریاضیات سیستم‌های چندکیوبیتی، مدارهای کوانتومی، درهم‌تنیدگی و حتی الگوریتم‌هایی مثل Grover برایت بسیار قابل‌فهم‌تر خواهد شد.
+
+می‌خواهم این مبحث را از یک سؤال بنیادی شروع کنیم:
+
+چطور می‌توانیم دو سیستم کوانتومی مستقل را به یک سیستم کوانتومی بزرگ‌تر تبدیل کنیم؟
+
+## ۱. انگیزه: چرا به Tensor Product نیاز داریم؟
+
+تا اینجا بیشتر با سیستم‌های کوانتومی تک‌کیوبیتی کار کرده‌ایم.
+
+یک کیوبیت در فضای هیلبرت دوبعدی قرار دارد:
+
+$$
+\mathcal{H}_1=\mathbb{C}^2
+$$
+
+حالت عمومی یک کیوبیت را می‌توان به شکل زیر نوشت:
+
+$$
+\vert\psi\rangle=\alpha\vert 0\rangle+\beta\vert 1\rangle
+$$
+
+که:
+
+$$
+\vert\alpha\vert^2+\vert\beta\vert^2=1
+$$
+
+حالا فرض کن دو کیوبیت مستقل داریم.
+
+کیوبیت اول:
+
+$$
+\vert\psi\rangle=\alpha\vert 0\rangle+\beta\vert 1\rangle
+$$
+
+کیوبیت دوم:
+
+$$
+\vert\phi\rangle=\gamma\vert 0\rangle+\delta\vert 1\rangle
+$$
+
+سؤال: فضای حالت سیستم ترکیبی این دو کیوبیت چیست؟
+
+آیا همچنان در فضای $\mathbb{C}^2$ قرار داریم؟
+
+خیر!
+
+چون اکنون چهار حالت پایه ممکن داریم:
+
+$$
+\vert 00\rangle,\quad \vert 01\rangle,\quad
+\vert 10\rangle,\quad \vert 11\rangle
+$$
+
+پس فضای حالت سیستم ترکیبی باید چهار بعد داشته باشد.
+
+اینجاست که ضرب تانسوری وارد می‌شود:
+
+$$
+\boxed{
+\mathcal{H}_{AB}=\mathcal{H}_A\otimes\mathcal{H}_B
+}
+$$
+
+و چون هر کدام از فضاها دوبعدی هستند:
+
+$$
+\mathbb{C}^2\otimes\mathbb{C}^2
+=
+\mathbb{C}^4
+$$
+
+قاعده مهم ابعاد:
+
+اگر:
+
+$$
+\dim(V)=m,\qquad \dim(W)=n
+$$
+
+آنگاه:
+
+$$
+\boxed{\dim(V\otimes W)=mn}
+$$
+
+برای مثال:
+
+| تعداد کیوبیت | بعد فضای هیلبرت |
+|---|---|
+| ۱ | ۲ |
+| ۲ | ۴ |
+| ۳ | ۸ |
+| ۴ | ۱۶ |
+| $n$ | $2^n$ |
+
+به همین دلیل فضای حالت یک کامپیوتر کوانتومی با افزایش تعداد کیوبیت‌ها به‌سرعت بزرگ می‌شود.
+
+## ۲. تعریف ریاضی Tensor Product دو بردار
+
+فرض کن دو فضای برداری $V$ و $W$ داریم.
+
+یک بردار از فضای اول:
+
+$$
+\vert v\rangle=
+\begin{bmatrix}
+v_1\\
+v_2
+\end{bmatrix}
+$$
+
+و یک بردار از فضای دوم:
+
+$$
+\vert w\rangle=
+\begin{bmatrix}
+w_1\\
+w_2
+\end{bmatrix}
+$$
+
+ضرب تانسوری این دو بردار به صورت زیر تعریف می‌شود:
+
+$$
+\boxed{
+\vert v\rangle\otimes\vert w\rangle=
+\begin{bmatrix}
+v_1w_1\\
+v_1w_2\\
+v_2w_1\\
+v_2w_2
+\end{bmatrix}
+}
+$$
+
+دقت کن که این عملیات نه ضرب داخلی است و نه ضرب خارجی معمولی.
+
+این عملیات یک بردار جدید در فضای بزرگ‌تری تولید می‌کند.
+
+### یک مثال عددی
+
+فرض کن:
+
+$$
+\vert v\rangle=
+\begin{bmatrix}
+1\\
+2
+\end{bmatrix}
+,\qquad
+\vert w\rangle=
+\begin{bmatrix}
+3\\
+4
+\end{bmatrix}
+$$
+
+پس:
+
+$$
+\vert v\rangle\otimes\vert w\rangle
+=
+\begin{bmatrix}
+1(3)\\
+1(4)\\
+2(3)\\
+2(4)
+\end{bmatrix}
+$$
+
+در نتیجه:
+
+$$
+\boxed{
+\vert v\rangle\otimes\vert w\rangle
+=
+\begin{bmatrix}
+3\\4\\6\\8
+\end{bmatrix}
+}
+$$
+
+می‌بینی که یک بردار دوبعدی را با یک بردار دوبعدی ترکیب کردیم و یک بردار چهاربعدی ساختیم.
+
+### مثال کوانتومی: ضرب دو حالت پایه
+
+حالا فرض کن:
+
+$$
+\vert 0\rangle=
+\begin{bmatrix}
+1\\0
+\end{bmatrix}
+,\qquad
+\vert 1\rangle=
+\begin{bmatrix}
+0\\1
+\end{bmatrix}
+$$
+
+بنابراین:
+
+$$
+\vert 0\rangle\otimes\vert 1\rangle
+=
+\begin{bmatrix}
+1(0)\\
+1(1)\\
+0(0)\\
+0(1)
+\end{bmatrix}
+$$
+
+پس:
+
+$$
+\boxed{
+\vert 01\rangle=
+\begin{bmatrix}
+0\\1\\0\\0
+\end{bmatrix}
+}
+$$
+
+و به همین ترتیب:
+
+$$
+\vert 00\rangle=
+\begin{bmatrix}1\\0\\0\\0\end{bmatrix}
+$$
+
+$$
+\vert 01\rangle=
+\begin{bmatrix}0\\1\\0\\0\end{bmatrix}
+$$
+
+$$
+\vert 10\rangle=
+\begin{bmatrix}0\\0\\1\\0\end{bmatrix}
+$$
+
+$$
+\vert 11\rangle=
+\begin{bmatrix}0\\0\\0\\1\end{bmatrix}
+$$
+
+این چهار بردار، پایه محاسباتی سیستم دوکیوبیتی هستند.
+
+**نکته بسیار مهم: ترتیب کیوبیت‌ها**
+
+در قراردادی که اینجا استفاده می‌کنیم:
+
+$$
+\vert 0\rangle\otimes\vert 1\rangle=\vert 01\rangle
+$$
+
+مؤلفه اول متعلق به کیوبیت اول و مؤلفه دوم متعلق به کیوبیت دوم است.
+
+بنابراین:
+
+$$
+\vert 01\rangle\neq\vert 10\rangle
+$$
+
+این دو حالت، دو بردار متفاوت هستند.
+
+## ۳. خاصیت‌های Tensor Product
+
+در اسلاید ششم استاد چند خاصیت مهم معرفی شده است. این قسمت را با اثبات و مثال بررسی می‌کنیم.
+
+### خاصیت اول: بیرون کشیدن اسکالر
+
+استاد نوشته است:
+
+$$
+z(\vert v\rangle\otimes\vert w\rangle)
+=
+(z\vert v\rangle)\otimes\vert w\rangle
+$$
+
+همچنین:
+
+$$
+=
+\vert v\rangle\otimes(z\vert w\rangle)
+$$
+
+یعنی یک ضریب اسکالر را می‌توان از هر کدام از دو طرف خارج کرد.
+
+برای مثال:
+
+$$
+2
+\left(
+\begin{bmatrix}1\\2\end{bmatrix}
+\otimes
+\begin{bmatrix}3\\4\end{bmatrix}
+\right)
+$$
+
+برابر است با:
+
+$$
+\begin{bmatrix}2\\4\end{bmatrix}
+\otimes
+\begin{bmatrix}3\\4\end{bmatrix}
+$$
+
+و هر دو نتیجه برابرند با:
+
+$$
+\begin{bmatrix}
+6\\8\\12\\16
+\end{bmatrix}
+$$
+
+### خاصیت دوم: توزیع‌پذیری نسبت به جمع
+
+این خاصیت بسیار مهم است.
+
+$$
+\boxed{
+(\vert v_1\rangle+\vert v_2\rangle)\otimes\vert w\rangle
+=
+\vert v_1\rangle\otimes\vert w\rangle+
+\vert v_2\rangle\otimes\vert w\rangle
+}
+$$
+
+همچنین:
+
+$$
+\vert v\rangle\otimes
+(\vert w_1\rangle+\vert w_2\rangle)
+=
+\vert v\rangle\otimes\vert w_1\rangle+
+\vert v\rangle\otimes\vert w_2\rangle
+$$
+
+**توجه:** متن استخراج‌شده اسلاید ششم در این قسمت کمی به‌هم‌ریخته است؛ رابطه درست ریاضی همین توزیع‌پذیری است.
+
+بیاییم یک مثال کوانتومی حل کنیم.
+
+فرض کن:
+
+$$
+\vert+\rangle=
+\frac{\vert 0\rangle+\vert 1\rangle}{\sqrt2}
+$$
+
+می‌خواهیم محاسبه کنیم:
+
+$$
+\vert+\rangle\otimes\vert 0\rangle
+$$
+
+با استفاده از توزیع‌پذیری:
+
+$$
+=
+\frac{1}{\sqrt2}
+(\vert 0\rangle+\vert 1\rangle)\otimes\vert 0\rangle
+$$
+
+پس:
+
+$$
+=
+\frac{1}{\sqrt2}
+\left(
+\vert 0\rangle\otimes\vert 0\rangle+
+\vert 1\rangle\otimes\vert 0\rangle
+\right)
+$$
+
+بنابراین:
+
+$$
+\boxed{
+\vert+\rangle\otimes\vert 0\rangle
+=
+\frac{\vert 00\rangle+\vert 10\rangle}{\sqrt2}
+}
+$$
+
+و در نمایش ستونی:
+
+$$
+=
+\frac{1}{\sqrt2}
+\begin{bmatrix}
+1\\0\\1\\0
+\end{bmatrix}
+$$
+
+این مثال را به خاطر بسپار؛ در ساخت حالت‌های چندکیوبیتی مرتب با آن مواجه می‌شوی.
+
+## ۴. Tensor Product بین دو عملگر
+
+تا اینجا ضرب تانسوری دو بردار را یاد گرفتیم.
+
+اما در محاسبات کوانتومی فقط حالت‌ها را ترکیب نمی‌کنیم؛ بلکه باید بتوانیم عملگرهایی را هم روی سیستم‌های چندکیوبیتی اعمال کنیم.
+
+فرض کن:
+
+- $A$ یک عملگر روی فضای $V$ باشد.
+- $B$ یک عملگر روی فضای $W$ باشد.
+
+عملگر ترکیبی را به صورت زیر تعریف می‌کنیم:
+
+$$
+\boxed{
+(A\otimes B)(\vert v\rangle\otimes\vert w\rangle)
+=
+A\vert v\rangle\otimes B\vert w\rangle
+}
+$$
+
+این دقیقاً همان رابطه‌ای است که استاد در اسلاید ششم معرفی کرده است.
+
+معنای فیزیکی آن چیست؟
+
+اگر دو کیوبیت داشته باشیم و بخواهیم:
+
+- عملگر $A$ روی کیوبیت اول اعمال شود.
+- عملگر $B$ روی کیوبیت دوم اعمال شود.
+
+عملگر کل سیستم برابر است با:
+
+$$
+A\otimes B
+$$
+
+### ۴.۱. چطور ضرب تانسوری دو ماتریس را محاسبه کنیم؟
+
+فرض کن:
+
+$$
+A=
+\begin{bmatrix}
+a&b\\
+c&d
+\end{bmatrix}
+$$
+
+و:
+
+$$
+B=
+\begin{bmatrix}
+e&f\\
+g&h
+\end{bmatrix}
+$$
+
+تعریف ضرب تانسوری ماتریس‌ها:
+
+$$
+A\otimes B=
+\begin{bmatrix}
+aB&bB\\
+cB&dB
+\end{bmatrix}
+$$
+
+یعنی هر درایه ماتریس اول را در کل ماتریس دوم ضرب می‌کنیم.
+
+در نتیجه:
+
+$$
+\boxed{
+A\otimes B=
+\begin{bmatrix}
+ae&af&be&bf\\
+ag&ah&bg&bh\\
+ce&cf&de&df\\
+cg&ch&dg&dh
+\end{bmatrix}
+}
+$$
+
+این روش را به نام Kronecker Product هم می‌شناسیم.
+
+### ۴.۲. مثال کوانتومی مهم: $X\otimes I$
+
+ماتریس Pauli-X:
+
+$$
+X=
+\begin{bmatrix}
+0&1\\
+1&0
+\end{bmatrix}
+$$
+
+ماتریس همانی:
+
+$$
+I=
+\begin{bmatrix}
+1&0\\
+0&1
+\end{bmatrix}
+$$
+
+می‌خواهیم $X\otimes I$ را محاسبه کنیم.
+
+طبق تعریف:
+
+$$
+X\otimes I=
+\begin{bmatrix}
+0I&1I\\
+1I&0I
+\end{bmatrix}
+$$
+
+پس:
+
+$$
+\boxed{
+X\otimes I=
+\begin{bmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{bmatrix}
+}
+$$
+
+حالا ببینیم این ماتریس چه کاری انجام می‌دهد.
+
+فرض کن حالت اولیه:
+
+$$
+\vert\psi\rangle=\vert 01\rangle
+$$
+
+باشد.
+
+می‌دانیم:
+
+$$
+\vert 01\rangle=
+\begin{bmatrix}
+0\\1\\0\\0
+\end{bmatrix}
+$$
+
+بنابراین:
+
+$$
+(X\otimes I)\vert 01\rangle
+=
+\begin{bmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{bmatrix}
+\begin{bmatrix}
+0\\1\\0\\0
+\end{bmatrix}
+$$
+
+نتیجه:
+
+$$
+=
+\begin{bmatrix}
+0\\0\\0\\1
+\end{bmatrix}
+$$
+
+یعنی:
+
+$$
+\boxed{
+(X\otimes I)\vert 01\rangle=\vert 11\rangle
+}
+$$
+
+چرا؟
+
+چون $X$ روی کیوبیت اول اعمال شده است:
+
+$$
+X\vert 0\rangle=\vert 1\rangle
+$$
+
+و $I$ روی کیوبیت دوم اعمال شده و آن را تغییر نداده است:
+
+$$
+I\vert 1\rangle=\vert 1\rangle
+$$
+
+پس:
+
+$$
+(X\otimes I)\vert 01\rangle
+=
+(X\vert 0\rangle)\otimes(I\vert 1\rangle)
+=
+\vert 11\rangle
+$$
+
+**قاعده طلایی برای مدارهای چندکیوبیتی**
+
+$$
+(A\otimes B)\vert xy\rangle
+=
+(A\vert x\rangle)\otimes(B\vert y\rangle)
+$$
+
+عملگر سمت چپ به کیوبیت اول و عملگر سمت راست به کیوبیت دوم مربوط است؛ البته این قرارداد به ترتیب انتخاب‌شده برای پایه‌ها وابسته است.
+
+## ۵. تفاوت مهم: Tensor Product و ضرب ماتریسی معمولی
+
+این دو عملیات را نباید با یکدیگر اشتباه بگیری.
+
+| ویژگی | ضرب ماتریسی | ضرب تانسوری |
+|---|---|---|
+| نماد | $AB$ | $A\otimes B$ |
+| هدف | ترکیب دو تبدیل خطی | ساخت تبدیل روی فضای ترکیبی |
+| ابعاد ورودی | ستون‌های $A$ = سطرهای $B$ | هر دو ماتریس مستقل |
+| ابعاد خروجی | وابسته به ابعاد دو ماتریس | حاصل‌ضرب ابعاد |
+
+برای مثال، اگر هر دو ماتریس $2\times2$ باشند:
+
+$$
+AB\in\mathbb{C}^{2\times2}
+$$
+
+اما:
+
+$$
+A\otimes B\in\mathbb{C}^{4\times4}
+$$
+
+این تفاوت برای طراحی مدارهای کوانتومی اساسی است.
+
+## ۶. چند خاصیت تکمیلی که باید بلد باشی
+
+این روابط از خواص جبر خطی ضرب تانسوری هستند و برای حل تمرین‌های Nielsen & Chuang به آن‌ها نیاز خواهیم داشت.
+
+**الف)** ضرب تانسوری عملگرها با هم سازگار است:
+
+$$
+\boxed{
+(A\otimes B)(C\otimes D)
+=
+AC\otimes BD
+}
+$$
+
+به شرط سازگار بودن ابعاد.
+
+**ب)** مزدوج ترانهاده:
+
+$$
+\boxed{
+(A\otimes B)^\dagger
+=
+A^\dagger\otimes B^\dagger
+}
+$$
+
+**ج)** ضرب داخلی دو بردار تانسوری:
+
+$$
+\boxed{
+(\langle v\vert\otimes\langle w\vert)
+(\vert u\rangle\otimes\vert z\rangle)
+=
+\langle v\vert u\rangle
+\langle w\vert z\rangle
+}
+$$
+
+**د)** یکانی بودن:
+
+اگر $U$ و $V$ یکانی باشند:
+
+$$
+(U\otimes V)^\dagger(U\otimes V)=I
+$$
+
+پس $U\otimes V$ هم یکانی است.
+
+این نتیجه اهمیت فیزیکی دارد؛ چون تحول‌های مجاز یک سیستم کوانتومی بسته باید یکانی باشند.
+
+## ۷. ارتباط Tensor Product با درهم‌تنیدگی (Entanglement)
+
+اینجا می‌خواهم یک قدم فراتر از اسلایدهای استاد برویم؛ چون این موضوع یکی از مهم‌ترین دلایلی است که باید ضرب تانسوری را عمیق یاد بگیری.
+
+فرض کن دو کیوبیت داریم.
+
+حالت زیر را در نظر بگیر:
+
+$$
+\vert\psi\rangle=
+\frac{\vert 00\rangle+\vert 11\rangle}{\sqrt2}
+$$
+
+این حالت را نمی‌توان به صورت ضرب تانسوری دو حالت تک‌کیوبیتی نوشت.
+
+یعنی هیچ دو برداری مثل $\vert a\rangle$ و $\vert b\rangle$ وجود ندارند که:
+
+$$
+\vert\psi\rangle=\vert a\rangle\otimes\vert b\rangle
+$$
+
+به چنین حالتی Entangled State یا حالت درهم‌تنیده می‌گوییم.
+
+در مقابل:
+
+$$
+\vert\phi\rangle=
+\frac{\vert 00\rangle+\vert 01\rangle}{\sqrt2}
+$$
+
+را می‌توان به صورت زیر نوشت:
+
+$$
+\vert\phi\rangle
+=
+\vert 0\rangle\otimes
+\frac{\vert 0\rangle+\vert 1\rangle}{\sqrt2}
+$$
+
+بنابراین این حالت جدایی‌پذیر (Separable) است.
+
+[slideserve.com](https://slideserve.com)
+
+**یک نتیجه بسیار مهم:**
+
+فضای ترکیبی دو سیستم فقط شامل حاصل‌ضرب حالت‌های مستقل نیست؛ بلکه حالت‌هایی هم دارد که اساساً نمی‌توان آن‌ها را به صورت حاصل‌ضرب دو حالت تک‌سیستمی نوشت.
+
+این یکی از ویژگی‌های بنیادی مکانیک کوانتومی است.
 
 
 

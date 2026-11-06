@@ -3,7 +3,7 @@ title: "QuEst: Graph Transformer for Quantum Circuit Reliability Estimation"
 authors: Hanrui Wang et al. (MIT, CMU, Purdue, Notre Dame, UT Austin, Rutgers, Yale, GMU, UChicago)
 venue: ICCAD 2022
 arxiv: 2210.16724
-tags: [quantum-computing, noise, fidelity-prediction, graph-transformer, GAT, TorchQuantum, QEM]
+tags:
 ---
 
 # QuEst: Graph Transformer for Quantum Circuit Reliability Estimation

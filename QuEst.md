@@ -312,6 +312,8 @@ $$
 ---
 title: "مثال عددی: یک لایه Graph Attention در QuEst"
 tags: [quantum-computing, GAT, attention, QuEst, math]
+
+
 ---
 
 # مثال عددی: یک لایهٔ Graph Attention (الگوریتم ۱ مقالهٔ QuEst)

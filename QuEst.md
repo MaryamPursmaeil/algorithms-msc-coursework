@@ -310,9 +310,7 @@ $$
 
 
 ---
-title: "مثال عددی: یک لایه Graph Attention در QuEst"
-tags: [quantum-computing, GAT, attention, QuEst, math]
-
+title: "مثال عددی: یک لایه Graph Atten
 
 ---
 

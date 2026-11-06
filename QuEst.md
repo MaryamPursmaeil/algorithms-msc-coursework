@@ -303,3 +303,5 @@ $$
 - GAT: Veličković et al., 2017 [47]
 - QuantumNAT / QuantumNAS (کاهش نویز آگاه از نویز): [49], [50]
 - Classical shadows: Huang, Kueng, Preskill 2020 [18]
+
+

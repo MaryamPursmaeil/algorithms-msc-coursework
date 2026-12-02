@@ -46,8 +46,6 @@ tags:
 $$\text{PST} = \frac{\#\text{Trials with output same as initial state}}{\#\text{Total trials}}$$
 
 - **$\text{PST}$:** احتمال موفقیت اجرا (*Probability of Successful Trials*) به عنوان تقریب وفاداری مدار.
-- **$\#\text{Trials with output same as initial state}$:** تعداد اجراهایی (shots) که خروجی اندازه‌گیری‌شده در آن‌ها دقیقاً برابر با حالت اولیه $|00\dots 0\rangle$ است.
-- **$\#\text{Total trials}$:** تعداد کل اجراها (shots) روی مدار.
 
 - **اعتبارسنجی جایگزین:** همبستگی اسپیرمن $0.993$ میان PST و وفاداری واقعی روی ۱۴۰۰ مدار شبیه‌سازی‌شده.
 
